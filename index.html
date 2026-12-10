@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080b0b">
+<title>NEW YEAR EXPERIENCE 2027</title>
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+ margin:0;background:#080b0b;color:white;
+ font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+ overflow:hidden;min-height:100svh;
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+.screen{
+ position:absolute;inset:0;display:flex;
+ flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;
+ padding:25px;opacity:0;visibility:hidden;
+ transition:opacity .8s,visibility .8s;
+}
+.screen.active{opacity:1;visibility:visible}
+.eyebrow{
+ color:#c5a66b;letter-spacing:5px;
+ font-size:10px;font-weight:700;
+}
+h1{
+ font-size:clamp(38px,12vw,65px);
+ line-height:1.05;margin:20px 0;
+ letter-spacing:-2px;
+}
+.gold{
+ background:linear-gradient(110deg,#fff1bd,#c69b51,#fff0b7);
+ -webkit-background-clip:text;background-clip:text;
+ color:transparent;-webkit-text-fill-color:transparent;
+}
+p{color:#a7ada9;line-height:1.7;font-size:14px}
+button{
+ border:1px solid #b99a5b;background:linear-gradient(120deg,#c5a46b,#98743e);
+ color:#111;padding:16px 30px;border-radius:50px;
+ font-size:13px;font-weight:800;letter-spacing:1px;
+ margin-top:25px;cursor:pointer;
+ box-shadow:0 0 30px #b99a5b30;
+}
+button:active{transform:scale(.95)}
+button:disabled{opacity:.5;cursor:default}
+.small{font-size:10px;letter-spacing:3px;color:#68716c}
+.line{
+ width:50px;height:1px;background:#b99a5b;
+ margin:20px auto;
+}
+#giftScene{perspective:800px;margin:45px 0}
+.gift{
+ width:145px;height:120px;position:relative;
+ transform-style:preserve-3d;
+ animation:float 3s ease-in-out infinite;
+}
+.giftBody{
+ position:absolute;bottom:0;width:145px;height:95px;
+ background:linear-gradient(120deg,#125c40,#073c2b);
+ border:1px solid #c7a45f;
+ box-shadow:0 15px 45px #000;
+ border-radius:4px;
+}
+.giftBody:before{
+ content:"";position:absolute;left:58px;width:27px;height:100%;
+ background:linear-gradient(90deg,#b78d43,#f3d48b,#98713a);
+}
+.lid{
+ position:absolute;top:18px;left:-8px;width:161px;height:27px;
+ background:linear-gradient(120deg,#1b7952,#0b4c35);
+ border:1px solid #e0bd72;border-radius:4px;
+ z-index:3;
+ transition:transform 1s;
+}
+.lid:after{
+ content:"";position:absolute;left:67px;width:25px;height:100%;
+ background:#d8b66d;
+}
+.bow{
+ position:absolute;top:0;left:57px;width:30px;height:23px;
+ border:5px solid #e4c47d;border-radius:50%;
+ transform:rotate(-25deg);z-index:4;
+}
+.bow:after{
+ content:"";position:absolute;width:30px;height:23px;
+ border:5px solid #e4c47d;border-radius:50%;
+ left:12px;top:-4px;transform:rotate(50deg);
+}
+.ribbon{
+ position:absolute;left:58px;bottom:0;
+ width:29px;height:100%;background:#d8b66d;
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotateY(-5deg)}
+ 50%{transform:translateY(-13px) rotateY(5deg)}
+}
+.open .lid{
+ transform:translateY(-95px) rotate(-18deg);
+}
+.open .gift{animation:explode .8s forwards}
+@keyframes explode{
+ to{transform:scale(1.2) translateY(-20px);opacity:.3}
+}
+.loader{
+ width:210px;height:3px;background:#222;margin-top:30px;
+ border-radius:5px;overflow:hidden;
+}
+.loader span{
+ display:block;width:0;height:100%;
+ background:#e3c47f;transition:width .08s linear;
+}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:10}
+.finalText{max-width:340px}
+.finalText p{font-size:15px;color:#ddd}
+.signature{color:#c7a56b;font-size:11px;letter-spacing:3px;margin-top:35px}
+#flash{
+ position:fixed;inset:0;background:white;
+ opacity:0;pointer-events:none;z-index:20;
+ transition:opacity .6s;
+}
+#flash.on{opacity:.8;transition:opacity .1s}
+</style>
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+<canvas id="fireworks"></canvas>
+<div id="flash"></div>
+
+<section class="screen active" id="s1">
+ <div class="eyebrow">INCOMING TRANSMISSION</div>
+ <h1 class="gold">2027</h1>
+ <div class="line"></div>
+ <p>Тобі надійшло одне спеціальне повідомлення.<br>Воно відкриється лише один раз.</p>
+ <button onclick="go(2)">ВІДКРИТИ ПОВІДОМЛЕННЯ ↗</button>
+ <div class="small" style="margin-top:35px">ENCRYPTED MESSAGE · 001</div>
+</section>
+
+<section class="screen" id="s2">
+ <div class="eyebrow">SECRET MISSION</div>
+ <h1 class="gold" style="font-size:39px">Ти готовий?</h1>
+ <p>Старий рік майже завершився.<br>Але перед початком нового є одна справа...</p>
+ <div class="line"></div>
+ <p>Треба відкрити дещо особливе.</p>
+ <button onclick="go(3)">ПОЧАТИ МІСІЮ</button>
+</section>
+
+<section class="screen" id="s3">
+ <div class="eyebrow">YOUR LAST GIFT</div>
+ <h1 class="gold" style="font-size:36px">Особливий подарунок</h1>
+ <p>Всередині дещо, що не купиш за гроші.</p>
+ <div id="giftScene">
+  <div class="gift" id="gift">
+   <div class="giftBody"></div>
+   <div class="ribbon"></div>
+   <div class="lid"></div>
+   <div class="bow"></div>
+  </div>
+ </div>
+ <button id="openGift" onclick="reveal()">ВІДКРИТИ ПОДАРУНОК 🎁</button>
+</section>
+
+<section class="screen" id="s4">
+ <div class="eyebrow">SYSTEM INITIALIZATION</div>
+ <h1 class="gold">2027</h1>
+ <p>Готуємо щось особливе...</p>
+ <div class="loader"><span id="progress"></span></div>
+ <div class="small" id="percent" style="margin-top:15px">0%</div>
+</section>
+
+<section class="screen" id="s5">
+ <div class="eyebrow">MISSION COMPLETED</div>
+ <div style="font-size:45px">✨🎄✨</div>
+ <h1 class="gold">З НОВИМ<br>РОКОМ!</h1>
+ <div class="line"></div>
+ <div class="finalText">
+  <p>
+   Нехай 2027 рік буде сповнений крутих пригод,
+   справжніх друзів, неймовірних можливостей
+   та моментів, які захочеться пам'ятати все життя.
+  </p>
+  <p>
+   Бажаю тобі здоров'я, удачі, перемог
+   і щоб усе задумане поступово ставало реальністю!
+  </p>
+ </div>
+ <div class="signature">WITH BEST WISHES · 2027</div>
+ <button onclick="celebrate()">ЗАПУСТИТИ СВЯТКУВАННЯ ✨</button>
+</section>
+
+<script>
+function go(n){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById('s'+n).classList.add('active');
+}
+
+function flash(){
+ const f=document.getElementById('flash');
+ f.classList.add('on');
+ setTimeout(()=>f.classList.remove('on'),120);
+}
+
+function reveal(){
+ document.getElementById('giftScene').classList.add('open');
+ document.getElementById('openGift').disabled=true;
+ setTimeout(()=>{
+  go(4);
+  let p=0;
+  let timer=setInterval(()=>{
+   p+=2;
+   document.getElementById('progress').style.width=p+'%';
+   document.getElementById('percent').textContent=p+'%';
+   if(p>=100){
+    clearInterval(timer);
+    setTimeout(()=>{
+     go(5);flash();celebrate();
+    },500);
+   }
+  },50);
+ },1100);
+}
+
+// Snow
+const snow=document.getElementById('snow');
+const sc=snow.getContext('2d');
+let flakes=[];
+function resize(){
+ snow.width=innerWidth*devicePixelRatio;
+ snow.height=innerHeight*devicePixelRatio;
+ snow.style.width=innerWidth+'px';
+ snow.style.height=innerHeight+'px';
+ sc.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+resize();window.addEventListener('resize',resize);
+for(let i=0;i<85;i++){
+ flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+ r:Math.random()*2+0.5,v:Math.random()*0.8+0.3});
+}
+function drawSnow(){
+ sc.clearRect(0,0,innerWidth,innerHeight);
+ sc.fillStyle='rgba(255,255,255,.7)';
+ flakes.forEach(f=>{
+  sc.beginPath();sc.arc(f.x,f.y,f.r,0,Math.PI*2);sc.fill();
+  f.y+=f.v;f.x+=Math.sin(f.y/40)*.4;
+  if(f.y>innerHeight){f.y=0;f.x=Math.random()*innerWidth}
+ });
+ requestAnimationFrame(drawSnow);
+}
+drawSnow();
+
+// Fireworks
+const fw=document.getElementById('fireworks');
+const fc=fw.getContext('2d');
+let particles=[];
+function resizeFW(){
+ fw.width=innerWidth*devicePixelRatio;
+ fw.height=innerHeight*devicePixelRatio;
+ fw.style.width=innerWidth+'px';
+ fw.style.height=innerHeight+'px';
+ fc.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+resizeFW();window.addEventListener('resize',resizeFW);
+const colors=['#f7d78a','#ffffff','#4cc99a','#e9a4ff'];
+function burst(x,y){
+ for(let i=0;i<65;i++){
+  let a=Math.random()*Math.PI*2;
+  let speed=Math.random()*4+1;
+  particles.push({
+   x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
+   life:1,color:colors[Math.floor(Math.random()*colors.length)]
+  });
+ }
+}
+function animateFW(){
+ fc.clearRect(0,0,innerWidth,innerHeight);
+ particles=particles.filter(p=>p.life>0);
+ particles.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life-=.012;
+  fc.globalAlpha=Math.max(p.life,0);fc.fillStyle=p.color;
+  fc.beginPath();fc.arc(p.x,p.y,2,0,Math.PI*2);fc.fill();
+ });
+ fc.globalAlpha=1;
+ requestAnimationFrame(animateFW);
+}
+animateFW();
+function celebrate(){
+ for(let i=0;i<6;i++){
+  setTimeout(()=>burst(
+   Math.random()*innerWidth,
+   Math.random()*innerHeight*.55
+  ),i*250);
+ }
+}
+</script>
+</body>
+</html>
